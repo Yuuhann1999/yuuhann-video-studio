@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+tmp_cuts/
+out/
+dist/
+*.log
