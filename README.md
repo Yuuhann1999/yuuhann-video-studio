@@ -4,8 +4,8 @@
 
 <h1>Yuuhann Video Studio</h1>
 
-<p><b>内容驱动的双轨 AI 视频导演 Agent Skill：定审美基调，不套死模板——内置微软 Edge-TTS 免费配音、按需生图角色系统与 Remotion 工程套件。</b><br>
-<i>Content-first AI video director skill for Codex, Claude Code &amp; Antigravity — shape bespoke A-roll/B-roll motion explainers with built-in Edge-TTS voiceovers, on-demand IP art, real browser capture, or tighten raw screen recordings at custom pace.</i></p>
+<p><b>从选题、口播稿或原始录屏做成片。用 Edge-TTS 配音、实录演示和按需生图，按每期内容设计镜头与动效，成片验收后可配套交付双比例封面与发布文案。</b><br>
+<i>Content-first video production for Codex, Claude Code &amp; Antigravity. Create or recut videos with Edge-TTS, browser captures, original artwork and custom Remotion motion, then prepare two cover formats and publishing copy.</i></p>
 
 <p>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg" alt="MIT License"></a>
@@ -21,6 +21,7 @@
   <a href="#-双轨生产与内置工具链">双轨与配音</a> ·
   <a href="#-成片动效实录预览">成片预览</a> ·
   <a href="#-按需生图与示范角色资产">IP 按需生图</a> ·
+  <a href="#-双比例封面与发布文案">封面与发布文案</a> ·
   <a href="#-开箱即用的工程套件">工程套件</a> ·
   <a href="#-快速安装">快速安装</a>
 </p>
@@ -79,7 +80,7 @@ python3 scripts/generate-tts.py \
   --srt narration.srt --timing-json timing.json -o narration.mp3
 ```
 
-> 无论你选择免费 Edge-TTS（中文 `zh-CN-YunxiNeural` 云希 / `Yunjian` / `Xiaoxiao`、英文 `en-US-Andrew` 等）、真人录音还是声音克隆方案，后续视觉与工程管线完全通用。
+> 可以选用 Edge-TTS 的云希等音色，也可以接入真人录音或经授权的频道专属配音。后续剪辑使用选定音轨的实际时长与时间轴。
 
 ---
 
@@ -109,6 +110,19 @@ python3 scripts/generate-tts.py \
 
 ---
 
+## 🖼 双比例封面与发布文案
+
+从零制作或长素材重剪通过验收后，默认在项目的 `封面方案/` 交付两张 PNG，以及备选标题、发布简介和话题标签。抖音向标题默认控制在 30 字以内。
+
+| 封面 | 文件 | 建议尺寸 |
+| :--- | :--- | :--- |
+| 3:4 竖版 | `cover_3x4.png` | 1200 × 1600 |
+| 4:3 横版 | `cover_4x3.png` | 1600 × 1200 |
+
+在 Codex 中使用内置 Image Generation。两个画幅分别用本期的标题、界面或结果图排版，可以延续频道配色和角色，也可以按内容更换构图或生成新动作。交付前检查出图比例、文字和留白。示例和操作方法见[封面设计指南](./references/cover-design-guide.md)。
+
+---
+
 ## 🧰 开箱即用的工程套件
 
 文档采用渐进式组织（Progressive Disclosure），Agent 仅按任务阶段加载所需参考规范与脚本：
@@ -122,6 +136,7 @@ python3 scripts/generate-tts.py \
 - [`ip-character-guide.md`](./references/ip-character-guide.md) —— 原创角色一致性法则、Codex 按需三锚点生图与 16 张示范资产清单
 - [`remotion-design-system.md`](./references/remotion-design-system.md) —— 审美基调与自由排版边界、平台自适应安全区、Remotion 6 大底层避坑
 - [`audio-qa-checklist.md`](./references/audio-qa-checklist.md) —— 双通道声音链路、按内容适配 BGM/SFX、可选片尾与双阶段交付质检
+- [`cover-design-guide.md`](./references/cover-design-guide.md) —— 双比例封面、视觉参考与发布文案
 
 ### 2. 自动化实用脚本 (`scripts/`)
 | 脚本 | 核心能力 |

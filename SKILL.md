@@ -1,7 +1,7 @@
 ---
 name: yuuhann-video-studio
 description: >-
-  内容驱动的双轨 AI 视频导演与工程化剪辑制作 Skill。以当下视频的内容与叙事为主导（定视觉审美基调，不套死固定模板），支持从「一个想法 / 草稿 / 口播稿」配合内置微软 Edge-TTS（如云希）免费配音、Codex 按需生图与定制 Remotion 动效产出高清 A/B-roll 视频；也支持对长录屏/真人口播做节奏重剪、词级声学缝合、Screen Studio 小窗稳裁与自动化交付质检。
+  根据选题、口播稿或原始录屏制作和重剪 A/B-roll 视频。支持长口播精剪、真实交互录屏、Edge-TTS 配音、按需生图、Remotion 动效和成片质检。完整成片可配套交付 3:4 与 4:3 封面、发布标题与简介。
 ---
 
 # Yuuhann Video Studio · 内容驱动的双轨 AI 视频导演引擎
@@ -32,13 +32,13 @@ description: >-
 
 | 通道 | 输入形态 | 核心产出链路 |
 | :--- | :--- | :--- |
-| **Lane A · 从零创作** | 主题 / 一句话想法 / 草稿 / 文案 | 口语化润色文案 → 内置 [`scripts/generate-tts.py`](./scripts/generate-tts.py)（或自选 TTS）合成人声与毫秒时间轴 → 按内容编制 A/B-roll 导演表 → 实录真实网页/软件 B-roll + 按需调用生图工具补全新角色/插画 → 自由编写 Remotion 工程并渲染质检 |
-| **Lane B · 长素材重剪** | 原始长录屏 / 真人口播视频（如 `.mp4`） | `faster-whisper` 词级 ASR → 视内容提炼开场钩子（Cold Open）→ 按语义节奏剪辑（如 `1.2x–1.25x` 保音高）与无缝声学缝合 → 替换原生无遮挡演示画面 + `stabilize-pip.py` 稳裁缩放小窗 → 定制化 Remotion 包装与质检 |
-| **Lane C · 局部升级 / 扩展** | 已有视频工程需加新镜头或改视觉 | 保留既有主时间轴，补充新实录、调用生图生成契合新剧情的角色动作或定制新 Remotion 动效段落并复核抽帧 |
+| **Lane A · 从零创作** | 主题 / 一句话想法 / 草稿 / 文案 | 口语化润色文案 → 内置 [`scripts/generate-tts.py`](./scripts/generate-tts.py)（或自选/专属音色 TTS）合成人声与毫秒时间轴 → 按内容编制 A/B-roll 导演表 → 实录真实网页/软件 B-roll + 按需调用生图工具补全新角色/插画 → 自由编写 Remotion 工程并渲染质检 → 交付双比例封面与发布文案 |
+| **Lane B · 长素材重剪** | 原始长录屏 / 真人口播视频（如 `.mp4`） | `faster-whisper` 词级 ASR → 视内容提炼开场钩子（Cold Open）→ 按语义节奏剪辑（如 `1.2x–1.25x` 保音高）与无缝声学缝合 → 替换原生无遮挡演示画面 + `stabilize-pip.py` 稳裁缩放小窗 → 定制化 Remotion 包装与质检 → 交付双比例封面与发布文案 |
+| **Lane C · 局部升级 / 扩展** | 已有视频工程需加新镜头或改视觉 | 保留既有主时间轴，补充新实录、调用生图生成契合新剧情的角色动作或定制新 Remotion 动效段落并复核抽帧（按需同步更新封面） |
 
 ---
 
-## 六阶段端到端导演执行流程
+## 七阶段端到端导演执行流程
 
 按需查阅 `references/` 下对应专章（渐进式读取，不必一次性背下所有规范）：
 
@@ -66,7 +66,7 @@ description: >-
 ### 阶段 4 · 按需生成角色视觉与真机 B-roll 实录
 - **原创角色 IP 与按需生图**（详见 [ip-character-guide.md](./references/ip-character-guide.md)）：
   - 本 Skill 内置了一组 **16 张示范角色资产**（[`resources/ip/`](./resources/ip/)：2 张三视图/定妆母版、6 枚透明底反应贴纸、8 张横版场景）可供直接开箱试用或参考。
-  - **核心原则——不要被存量图局限**：当文案出现了**全新动作、特定道具交互、情绪反转或专属隐喻场景**时，**主动通过 `delegate_task` 调用 `codex`（内置 Image Generation）等生图工具现场生成新场景或新动作贴纸**！
+  - **核心原则——不要被存量图局限**：当文案出现了**全新动作、特定道具交互、情绪反转或专属隐喻场景**时，主动使用环境提供的生图工具（如 Codex Image Generation）生成新场景或新动作贴纸。
   - 生新图时使用「**三视图 + 原定妆照 + 最接近场景参考**」三锚点锁定形象一致性，并要求画面内**零文字/零水印**；新生成白底贴纸配合 [cutout-stickers.py](./scripts/cutout-stickers.py) 保留白毛与白色高亮精抠。
 - **真机 B-roll 录制与画面预处理**：
   - 涉及网页或前端效果演示，使用 Playwright / Puppeteer 按镜头实际帧数以 **`1.0x 30fps`** 真机实录交互与状态变化，杜绝假截图拼凑；
@@ -83,7 +83,12 @@ description: >-
   ```bash
   bash scripts/verify-render.sh "<rendered.mp4>" [MAIN_END_SEC]
   ```
-- 确认输出 `ZERO_BLACK_GAPS`、流规格与 `ebur128` 响度（`-21` 至 `-14 LUFS`，真实峰值 `< -1.0 dBFS`）正常，并通过 `read_file` 检查自动生成的 `verify-contact-sheet.jpg` 16 宫格总览后再交付最终成片。
+- 确认输出 `ZERO_BLACK_GAPS`、流规格与 `ebur128` 响度（`-21` 至 `-14 LUFS`，真实峰值 `< -1.0 dBFS`）正常，并通过 `read_file` 检查自动生成的 `verify-contact-sheet.jpg` 16 宫格总览后再进入封面交付。
+
+### 阶段 7 · 双比例封面与发布文案
+- 完整创作或重剪通过成片验收后，默认交付 `封面方案/cover_3x4.png`、`封面方案/cover_4x3.png` 及发布标题、简介和话题标签。用户指定的交付范围、平台与尺寸优先。局部剪辑仅在需要时更新封面。
+- 在 Codex 中使用内置 Image Generation。其他 Agent 使用其环境提供的生图能力。参考本期成片、频道配色和适用的[封面参考图](./resources/cover-refs/)，按两个画幅重新组织信息。
+- 核验成图比例、标题文字与数字。使用示范角色时一并检查单侧配饰和光标造型。抖音向备选标题默认控制在 30 字以内。详见[封面设计指南](./references/cover-design-guide.md)。
 
 ---
 
@@ -108,10 +113,12 @@ description: >-
   - [ip-character-guide.md](./references/ip-character-guide.md) —— 原创角色一致性、Codex 三锚点按需生图与示范资产清单
   - [remotion-design-system.md](./references/remotion-design-system.md) —— 审美锚点、反模板编排指南与 Remotion 底层避坑
   - [audio-qa-checklist.md](./references/audio-qa-checklist.md) —— 双通道声音处理、配乐闪避原则与双阶段质检标准
+  - [cover-design-guide.md](./references/cover-design-guide.md) —— Codex Image Generation 频道双比例封面（3:4 & 4:3）规范、内置参考库与 ≤30 字抖音标题指南
 - **可执行脚本 (`scripts/`)**：
   - [generate-tts.py](./scripts/generate-tts.py) —— 基于 Edge-TTS + FFmpeg 的免费配音、SRT 与行级 `timing.json` 生成器
   - [edl-cutter-template.py](./scripts/edl-cutter-template.py) —— 词级时间戳驱动的长语音精剪 + 声学压缩模板
   - [stabilize-pip.py](./scripts/stabilize-pip.py) —— 录屏大小切换小窗自动逐帧检测与稳定裁切工具
   - [cutout-stickers.py](./scripts/cutout-stickers.py) —— 外缘洪水填充白底贴纸精抠脚本（保留白色高光与毛发）
   - [verify-render.sh](./scripts/verify-render.sh) —— 成片规格、黑帧、LUFS 响度与 16 宫格总览一键质检脚本
-- **常见联动扩展**：`google-flow-music`（定制无版权纯音乐 BGM）/ `ego-browser`（真实网页录制与资料采风）/ `dbs-title-cover-intro`（视频发布封面排版）
+- **内置视觉参考资产 (`resources/`)**：`resources/ip/`（16 张原创小猫资产）、`resources/cover-refs/`（4 张 3:4 & 4:3 频道封面参考母版）、`resources/remotion-kit/`（10 个 Remotion 参考积木）、`resources/sfx/`（11 枚音效）
+- **常见联动扩展**：`google-flow-music`（定制无版权纯音乐 BGM）/ `voxcpm-tts`（经授权的频道专属音色）/ `ego-browser`（真实网页录制与资料采风）
