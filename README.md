@@ -67,7 +67,7 @@
 | 模式 | 适用输入 | Agent 如何推进 |
 | :--- | :--- | :--- |
 | **Lane A · 从零创作** | 主题、灵感、草稿、口播逐字稿 | 润色去 AI 味文案 → 调用内置 **Edge-TTS**（或自选 TTS/真人录音）一次性生成配音与毫秒时间轴 → 按内容编排 A/B-roll 分镜 → 实录真实网页/代码 B-roll + 按需调生图补充 IP 新动作 → 自由设计 Remotion 工程并质检导出 |
-| **Lane B · 长素材重剪** | 原始长录屏 / 真人口播长视频（如 `.mp4`） | `faster-whisper` 词级 ASR → 按语义节奏裁剪冗余铺垫与口误（如 `1.2x–1.25x` 保音高无缝缝合）→ 优先接入干净原生 B-roll → `stabilize-pip.py` 自动稳裁缩放小窗 → 定制动效包装与质检 |
+| **Lane B · 带人物小窗长录屏重剪** | 原始长录屏 / 真人口播长视频（如 Screen Studio `.mp4`） | `faster-whisper` 词级 ASR + **10ms RMS 波形自动去气口与压停顿**（`1.25x` 保音高，人声/全屏录屏/人物小窗三轨锁帧同步）→ `stabilize-pip.py`（支持**圆形 / 圆角方形**小窗）防跳动稳裁 → 按「留原屏 / 切极简动效 B-roll」决策矩阵切镜 + 四区不打架高频穿插小猫 IP → 全段试听与质检（详见 [`screen-recording-recut-guide.md`](./references/screen-recording-recut-guide.md)） |
 
 ### 内置免 Key 微软 Edge-TTS 配音（包含「云希」等 300+ 语音）
 
@@ -132,9 +132,10 @@ python3 scripts/generate-tts.py \
 
 ### 1. 参考文档 (`references/`)
 - [`xilo-ab-roll-director.md`](./references/xilo-ab-roll-director.md) —— 内容优先的 A/B-roll 导演方法、反模板四步法与多视角表达
+- [`screen-recording-recut-guide.md`](./references/screen-recording-recut-guide.md) —— 带人物小窗长录屏重剪全流程（10ms 波形去气口、圆形/方形小窗提取稳裁、留原屏 vs 切动效 B-roll 决策矩阵、四区不打架 IP 穿插法）
 - [`voiceover-edge-tts.md`](./references/voiceover-edge-tts.md) —— 微软 Edge-TTS 免 Key 配音配置、常用中英文音色与语速参考
 - [`ip-character-guide.md`](./references/ip-character-guide.md) —— 原创角色一致性法则、Codex 按需三锚点生图与 16 张示范资产清单
-- [`remotion-design-system.md`](./references/remotion-design-system.md) —— 审美基调与自由排版边界、平台自适应安全区、Remotion 6 大底层避坑
+- [`remotion-design-system.md`](./references/remotion-design-system.md) —— 审美基调与自由排版边界、平台自适应安全区、Remotion 底层避坑
 - [`audio-qa-checklist.md`](./references/audio-qa-checklist.md) —— 双通道声音链路、按内容适配 BGM/SFX、可选片尾与双阶段交付质检
 - [`cover-design-guide.md`](./references/cover-design-guide.md) —— 双比例封面、视觉参考与发布文案
 
@@ -142,8 +143,8 @@ python3 scripts/generate-tts.py \
 | 脚本 | 核心能力 |
 | :--- | :--- |
 | [`generate-tts.py`](./scripts/generate-tts.py) | 免费微软 Edge-TTS 配音合成，自动对齐真实音频时长输出 `timing.json`、`.srt` 与响度归一化音频 |
-| [`edl-cutter-template.py`](./scripts/edl-cutter-template.py) | 基于词级时间轴编译干净倍速口播 + `10ms` 防爆音微渐变 + 对齐剪辑时间线 JSON |
-| [`stabilize-pip.py`](./scripts/stabilize-pip.py) | 自动逐帧识别 Screen Studio 大小切换录屏小窗并稳裁，消除四周白边与黑角 |
+| [`edl-cutter-template.py`](./scripts/edl-cutter-template.py) | 10ms RMS 波形自动去气口与压停顿 + 人声/全屏录屏/人物小窗三轨锁帧同步精剪 + `qsin` 微渐变与 `-16 LUFS` 归一 |
+| [`stabilize-pip.py`](./scripts/stabilize-pip.py) | 自动逐帧识别 Screen Studio 大小切换录屏小窗并稳裁（支持 `--shape circle` 圆形与 `--shape squircle` 圆角方形），消除白边与黑角 |
 | [`cutout-stickers.py`](./scripts/cutout-stickers.py) | 外缘洪水填充与抗锯齿溢色去除的白底贴纸精抠脚本，保留白色高光与毛发细节 |
 | [`verify-render.sh`](./scripts/verify-render.sh) | 导出后一键校验音视频流规格、黑帧、EBU R128 响度、可选片尾音量与 16 宫格总览 |
 
