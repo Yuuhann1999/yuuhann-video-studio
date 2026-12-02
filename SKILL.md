@@ -45,7 +45,7 @@ description: >-
 ### 阶段 1 · 内容解构与开场策略
 - 先理清这期视频最核心的观点、受众痛点与证据链路。
 - 决定最抓人的开场方式：实测/评测类可将最具冲击力的对比结论或现象前置为 **0–12 秒 Cold Open**；教程或叙事类也可用真实问题场景快速入题，**避免前几分钟漫无目的地铺垫或寒暄**。
-- 根据发布平台确定画幅（默认 `1920×1080 @ 30fps`，也支持 `1080×1920` 等竖屏/方形）与是否需要为移动端右侧互动按钮预留安全区。
+- 根据内容体裁与发布平台确定画幅与信息密度：**40–60 秒快讯 / 观点 / 单点技巧类默认采用 `1080×1920 @ 30fps` 竖屏**，**2 分钟以上深度科普 / 原理拆解 / 宽屏实测采用 `1920×1080 @ 30fps` 横屏**；排版坚持**极简少字**，能省则省，去掉非必要副标题、装饰小字与遥测标签，只保留核心主词、关键数字、真实画面与安全区字幕。
 
 ### 阶段 2 · 口播定稿与声学真值（Audio Ground Truth）
 - 详见 [audio-qa-checklist.md](./references/audio-qa-checklist.md) 与 [voiceover-edge-tts.md](./references/voiceover-edge-tts.md)。
@@ -75,7 +75,7 @@ description: >-
 ### 阶段 5 · 自由编排 Remotion 工程与静帧闸门
 - 详见 [remotion-design-system.md](./references/remotion-design-system.md)。
 - [`resources/remotion-kit/`](./resources/remotion-kit/) 提供 10 个已排雷的参考组件（画布、IP 舞台、桌面视口、小窗、记分横幅、框选追踪、章卡、转场、字幕）与 [`resources/sfx/`](./resources/sfx/) 11 枚起步音效。
-- **使用方式**：把它们作为**可改写、可拆分、可丢弃重建的工程积木**，鼓励针对每期内容现写专属动效图解、定制 SVG 运动与贴合场景的版式组合；若末尾需要衔接自己的固定片尾，可按 [resources/outro/README.md](./resources/outro/README.md) 接入。
+- **使用方式**：把它们作为**可改写、可拆分、可丢弃重建的工程积木**，鼓励针对每期内容现写专属动效图解、定制 SVG 运动与贴合场景的版式组合；若工作区配置了品牌片尾素材，默认按画幅自动匹配接入（详见 [audio-qa-checklist.md](./references/audio-qa-checklist.md) 与 [resources/outro/README.md](./resources/outro/README.md)）。
 - **渲染前强制闸门**：跑通 `npx tsc --noEmit` → 抽取覆盖各独特版式与特写状态的静态关键帧（`npx remotion still`）→ **用 `read_file` 逐张目检排版呼吸、清晰度与零误遮挡后，再启动全片渲染**。
 
 ### 阶段 6 · 成片渲染与客观质检交付
